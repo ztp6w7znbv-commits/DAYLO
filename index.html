@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111114">
+  <meta name="description" content="DAYLO — your day, beautifully organized.">
+  <title>DAYLO</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/daylo-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div><div class="eyebrow" id="today-label">YOUR DAY</div><div class="brand">daylo<span>.</span></div></div>
+      <button class="avatar" id="profile-btn" aria-label="Profile">B</button>
+    </header>
+
+    <main>
+      <section class="greeting">
+        <p class="muted" id="greeting-date"></p>
+        <h1>Make today<br><em>count.</em></h1>
+        <p class="sub">A little more clarity. A little less chaos.</p>
+      </section>
+
+      <section class="progress-card">
+        <div class="progress-head"><div><span class="eyebrow">DAILY PROGRESS</span><h2 id="progress-title">You're getting there.</h2></div><strong id="progress-number">0%</strong></div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+        <div class="progress-foot"><span id="progress-count">0 of 0 tasks complete</span><span>One step at a time ✦</span></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><span class="eyebrow">FOCUS</span><h2>Today's plan</h2></div><button class="text-button" id="add-open">＋ Add task</button></div>
+        <div id="task-list" class="task-list"></div>
+        <div id="empty-state" class="empty hidden">Your day is a blank page.<br><span>Add your first task to get started.</span></div>
+      </section>
+
+      <section class="quote-card"><span class="quote-mark">“</span><p id="daily-quote">Small steps still move you forward.</p><span class="eyebrow">A NOTE TO YOURSELF</span></section>
+
+      <section class="section habits">
+        <div class="section-head"><div><span class="eyebrow">BUILD YOUR ROUTINE</span><h2>Daily habits</h2></div><span class="tiny-tag">LOCAL ONLY</span></div>
+        <div class="habit-grid" id="habit-grid"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home"><span>⌂</span>Home</button>
+      <button class="nav-item" data-tab="planner"><span>▦</span>Planner</button>
+      <button class="nav-item add-nav" id="nav-add"><span>＋</span></button>
+      <button class="nav-item" data-tab="habits"><span>◷</span>Habits</button>
+      <button class="nav-item" data-tab="you"><span>○</span>You</button>
+    </nav>
+  </div>
+
+  <div class="modal hidden" id="task-modal">
+    <div class="modal-card">
+      <div class="modal-top"><div><span class="eyebrow">MAKE IT HAPPEN</span><h2>New task</h2></div><button class="close" id="modal-close">×</button></div>
+      <label for="task-input">What do you need to do?</label>
+      <input id="task-input" maxlength="90" placeholder="e.g. Finish my project">
+      <label for="task-time">When?</label>
+      <select id="task-time"><option>Anytime</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+      <button class="primary" id="task-save">Add to my day</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
